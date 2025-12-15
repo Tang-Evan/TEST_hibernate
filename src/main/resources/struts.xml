@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <!-- Use Spring to manage action classes -->
+    <!--<constant name="struts.objectFactory" value="spring" />-->
+
+     <!--Define your Struts 2 actions here -->
+    <package name="default" extends="struts-default,json-default">
+        <action name="login">
+            <result>/WEB-INF/views/login.jsp</result>
+        </action>
+        <action name="register">
+            <result>/WEB-INF/views/register.jsp</result>
+        </action>
+        <action name="forgotPassword">
+            <result>/WEB-INF/views/forgotPassword.jsp</result>
+        </action>
+
+
+        <action name="login_" class="com.example.MyAction.LoginAction">
+            <result name="input">/WEB-INF/views/login.jsp</result>
+            <result name="success">/WEB-INF/views/home.jsp</result>
+            <result name="error">/WEB-INF/views/login.jsp</result>
+        </action>
+
+        <action name="register_" class="com.example.MyAction.RegisterAction">
+            <result name="input">/WEB-INF/views/register.jsp</result>
+            <result name="success">/WEB-INF/views/login.jsp</result>
+            <result name="error">/WEB-INF/views/register.jsp</result>
+        </action>
+
+        <action name="checkAccount" class="com.example.MyAction.checkAccountAction">
+            <result type="json">
+                <param name="root">data</param>
+            </result>
+        </action>
+        <action name="forgotPassword_" class="com.example.MyAction.ForgotPasswordAction">
+            <result name="input">/WEB-INF/views/forgotPassword.jsp</result>
+            <result name="success">/WEB-INF/views/login.jsp</result>
+            <result name="error">/WEB-INF/views/forgotPassword.jsp</result>
+            <!-- Define your action mappings here -->
+        </action>
+    </package>
+</struts>
